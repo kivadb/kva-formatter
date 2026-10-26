@@ -1,0 +1,87 @@
+{
+  "name": "kva-formatter",
+  "displayName": "KivaDB Formatter",
+  "description": "Format Document for KivaDB command files (.kva), and the mistakes KivaDB would report, shown as you type.",
+  "version": "1.0.0",
+  "publisher": "fomadev",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "images/icon.png",
+  "homepage": "https://github.com/fomadev/kva-formatter#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fomadev/kva-formatter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fomadev/kva-formatter/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters",
+    "Linters"
+  ],
+  "keywords": [
+    "kivadb",
+    "kva",
+    "database",
+    "formatter",
+    "linter"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onLanguage:kva"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "kva",
+        "aliases": [
+          "KivaDB",
+          "kva"
+        ],
+        "extensions": [
+          ".kva"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "KivaDB Formatter",
+      "properties": {
+        "kvaFormatter.keywordCase": {
+          "type": "string",
+          "enum": [
+            "lower",
+            "upper",
+            "preserve"
+          ],
+          "enumDescriptions": [
+            "set, get, where...",
+            "SET, GET, WHERE...",
+            "Leave keywords as written"
+          ],
+          "default": "lower",
+          "description": "Case of the KivaDB keywords after formatting. Keys, fields and values always keep theirs."
+        },
+        "kvaFormatter.lint": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the mistakes KivaDB would report (unknown command, unquoted text, invalid key, unclosed document...) as you type."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "tsc -p .",
+    "compile": "tsc -p .",
+    "watch": "tsc -p . -w",
+    "test": "tsc -p . && node --test out/test/format.test.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.9.3"
+  }
+}
