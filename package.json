@@ -4,7 +4,7 @@
   "description": "Format Document for KivaDB command files (.kva), and the mistakes KivaDB would report, shown as you type.",
   "version": "1.0.0",
   "publisher": "fomadev",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "icon": "images/icon.png",
   "homepage": "https://github.com/fomadev/kva-formatter#readme",
   "repository": {
